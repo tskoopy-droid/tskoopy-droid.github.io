@@ -73,13 +73,34 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
 .lg li{display:flex;gap:10px;align-items:center;min-height:30px}
 .lg i{flex:none;width:24px;height:7px;border-radius:4px}
 .note{font-size:13px;color:var(--muted);margin:0}
+header nav{display:flex;gap:4px;margin-left:auto;align-self:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px}
+header nav a{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:7px;color:var(--ink);text-decoration:none;font:500 14px Inter,sans-serif;white-space:nowrap}
+header nav a:hover{background:color-mix(in srgb,var(--panel) 60%,transparent)}
+header nav a[aria-current=page]{background:var(--panel);box-shadow:0 0 0 1px var(--line);color:var(--acc-ink)}
+header nav a:focus-visible,.btn:focus-visible,#d2 a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#d2{display:none;flex:1;min-height:0;overflow:auto;padding:20px max(16px,2vw) 40px}
+body.d2 main{display:none}
+body.d2 #d2{display:block}
+.d2w{max-width:1240px;margin:0 auto}
+.d2top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:0 0 20px}
+.d2top p{margin:0;color:var(--muted);font-size:14px;max-width:72ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:9px;background:var(--acc);color:#fff;text-decoration:none;font:600 14px Inter,sans-serif}
+.btn:hover{filter:brightness(1.08)}
+#d2 h2{font:600 17px/1.2 Archivo,Inter,sans-serif;margin:28px 0 10px}
+#d2 figure{margin:0 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+#d2 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font:600 15px/1.3 Archivo,Inter,sans-serif;margin:0 2px 10px}
+#d2 figcaption a{font:500 13px Inter,sans-serif;color:var(--acc-ink)}
+#d2 figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
+#d2 figure img.w76{width:75.7%}
+@media(max-width:820px){#d2 figure img.w76{width:100%}header nav{margin-left:0}}
 @media(max-width:820px){.lb{font-size:11px;padding:2px 5px}.lb span{display:none}#hint{font-size:12px;padding:6px 8px}body{overflow:auto;height:auto;display:block}main{display:block}#view{height:64svh;min-height:360px}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Část a – 3D model</h1>
-  <p>Přízemí podle půdorysu verze 66, podkroví podle verze 4, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <h1>Část a – 3D model a výkresy</h1>
+  <p>Přízemí podle půdorysu verze 68, podkroví podle verze 6, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <nav aria-label="Zobrazení"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
 </header>
 <main>
   <div id="view">
@@ -150,6 +171,34 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
     <p class="note">Dům 11,5 × 7,85 m, obvodová zeď 45 cm, příčky 15 cm. Světlá výška přízemí 2,6 m, strop 0,25 m. Sklon střechy (podle části b), výšku severní stěny a nadezdívky zatím jen odhaduji, určí je projektant. Část b (≈ 19,1 × 9,8 m) a zbytek budovy č. 49 (dvě křídla do dvora a zadní hala) jsou podle katastrální mapy, střechy podle leteckého snímku, výšky jen odhad. Část b má novou střechu bez starého vikýře. Mezi a a b je štítová požární zeď, která končí nad střechou.</p>
   </aside>
 </main>
+<section id="d2" aria-label="2D výkresy">
+  <div class="d2w">
+    <div class="d2top">
+      <p>Půdorysy a pohledy části a jako podklad pro projektanta. Pohledy jsou vykreslené z 3D modelu, výšky a sklon střechy jsou odhad, určí je projektant. V PDF jsou výkresy v měřítku 1:100 při tisku na A4.</p>
+      <a class="btn" href="2d/cast_a_podklad_projektant.pdf" target="_blank" rel="noopener">PDF pro projektanta (6 stran A4)</a>
+    </div>
+    <h2>Půdorysy</h2>
+    <figure><figcaption>Přízemí – verze 68<a href="2d/prizemi_v68.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/prizemi_v68.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, verze 68: zádveří se vstupem ze západu, ložnice s oknem na západ, technická místnost s koupelnou, schodiště, spíž, obývák s kuchyní a krbem, pergola na sever."></figure>
+    <figure><figcaption>Podkroví – verze 6<a href="2d/podkrovi_v6.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/podkrovi_v6.png" width="2339" height="1450" loading="lazy" alt="Půdorys podkroví, verze 6: dva dětské pokoje a ložnice 2 na sever, koupelna, chodba a sklad na jih, komín u příčky mezi dětským pokojem 2 a ložnicí 2."></figure>
+    <h2>Pohledy</h2>
+    <figure><figcaption>Pohled jižní – z ulice<a href="2d/pohled_jih.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/pohled_jih.png" width="3163" height="1741" loading="lazy" alt="Pohled jižní z ulice s výškovými kótami: hřeben +7,960, okap +3,050, komín +8,820, štítová zeď +8,320, čtyři střešní okna."></figure>
+    <figure><figcaption>Pohled severní – ze zahrady<a href="2d/pohled_sever.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/pohled_sever.png" width="3163" height="1741" loading="lazy" alt="Pohled severní ze zahrady: pergola 12,7 m, dvě francouzská okna, tři okna v podkroví, okap +4,690."></figure>
+    <figure><figcaption>Pohled západní – od příjezdu (štít se vstupem)<a href="2d/pohled_zapad.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img class="w76" src="2d/pohled_zapad.png" width="2395" height="1741" loading="lazy" alt="Pohled západní na štít: vchod, okno ložnice, dvě okna 0,9 × 0,9 m v podkroví, venkovní jednotka tepelného čerpadla nad stříškou."></figure>
+  </div>
+</section>
+<script>
+/* prepinani 3D / 2D, funguje i bez three.js */
+(function(){
+  const set=()=>{const d=location.hash==='#2d';document.body.classList.toggle('d2',d);
+    document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#2d')===d?'page':'false'));};
+  addEventListener('hashchange',set);set();
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -163,35 +212,35 @@ let S={mode:'gf',roof:true,labels:true,duct:true,site:true,partb:true,low:false,
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
-const XA=4.0875,XB=7.8,YN=3.8,YS=5.0,XW=2.6,XE=9.0,ZA=AF+2.6;
+const XA=3.95,XB=7.8,XBS=7.125,YJ=2.84,YN=3.8,YS=5.0,XW=2.6,XE=9.0,ZA=AF+2.6;
 const ROOMS=[
  {id:'obyvak',lvl:0,name:'Obývák + jídelna + kuchyň',area:'≈ 33 m²',floor:'oak',lab:[8.3,3.5],
   poly:[[6.575,W],[EX,W],[EX,IN],[7.075,IN],[7.075,4.925],[5.925,4.925],[4.075,4.925],[4.075,3.875],[6.575,3.875]],
   desc:'Krb a TV na zdi ložnice, pohovka u východní zdi 3,5 m od TV. Francouzské okno 2,5 m do zahrady, kudy se nosí dřevo ke krbu. Jídelní stůl pro šest. Kuchyňská linka do L: na jižní zdi lednice a dřez pod oknem, u východní zdi varná deska.'},
- {id:'loznice',lvl:0,name:'Ložnice',area:'≈ 14,7 m²',floor:'oak',lab:[3.7,2.6],
-  poly:[[W,W],[6.425,W],[6.425,3.725],[3.125,3.725],[3.125,1.895],[W,1.895]],
-  desc:'Šatna je zrušená, místo ní šatní skříň 2,6 × 0,6 m. Postel 180 × 200 čelem k východní zdi, mělká komoda 2,5 × 0,3 m. Francouzské okno 1,5 m a malé okno na sever. Průduch teplovzdušného rozvodu u krbové zdi.'},
- {id:'zadveri',lvl:0,name:'Zádveří',area:'≈ 8,3 m²',floor:'tile',lab:[1.9,4.2],
-  poly:[[W,2.045],[2.975,2.045],[2.975,3.875],[3.925,3.875],[3.925,4.925],[W,4.925]],
-  desc:'Vchod ze západu z chodníku pod stříškou. Za dveřmi skříň na bundy 1,8 m, naproti botník a lavice s věšáky, zrcadlo u dveří do technické. Dveře do ložnice, do technické místnosti a do obýváku.'},
+ {id:'loznice',lvl:0,name:'Ložnice',area:'≈ 15,6 m²',floor:'oak',lab:[3.7,2.6],
+  poly:[[W,W],[6.425,W],[6.425,3.725],[3.125,3.725],[3.125,2.245],[W,2.245]],
+  desc:'Šatní skříň 2,6 × 0,6 m, příčka za ní posunutá k jihu, takže před skříní je 1,2 m na otevírání. Postel 180 × 200 čelem k východní zdi, mělká komoda 2,5 × 0,3 m. Francouzské okno 1,5 m na sever a okno 0,9 m na západ. Průduch teplovzdušného rozvodu u krbové zdi.'},
+ {id:'zadveri',lvl:0,name:'Zádveří',area:'≈ 7,4 m²',floor:'tile',lab:[1.9,4.2],
+  poly:[[W,2.395],[2.975,2.395],[2.975,3.875],[3.925,3.875],[3.925,4.925],[W,4.925]],
+  desc:'Vchod ze západu z chodníku pod stříškou. Za dveřmi skříň na bundy 1,4 m, naproti lavice s botníkem pod sedákem a věšáky, zrcadlo u dveří do technické. Dveře do ložnice, do technické místnosti a do obýváku.'},
  {id:'koupelna',lvl:0,name:'Technická + koupelna',area:'≈ 8 m²',floor:'tile',lab:[2.4,6.2],
   poly:[[W,5.075],[3.925,5.075],[3.925,IN],[W,IN]],
-  desc:'Tepelné čerpadlo se zásobníkem vody, pračka, sušička, sprcha 1,0 × 0,8 m, umyvadlo a WC v rohu. Malé okno na západ a okno do ulice s matným sklem.'},
+  desc:'Tepelné čerpadlo se zásobníkem vody, pračka, sušička, sprcha 1,0 × 0,8 m, umyvadlo a WC v rohu. Malé okno na západ a okno do ulice s matným sklem. Venkovní jednotka TČ je hned za zdí na konzolách nad stříškou.'},
  {id:'spiz',lvl:0,name:'Spíž',area:'≈ 2 m²',floor:'tile',lab:[6.5,6.2],
   poly:[[6.075,5.075],[6.925,5.075],[6.925,IN],[6.075,IN]],
   desc:'Police na západní a jižní stěně, dveře z kuchyně.'},
  {id:'schody',lvl:0,name:'Schodiště do podkroví',area:'≈ 4,4 m²',floor:'oak',lab:[5.0,5.6],
   poly:[[4.075,4.925],[5.925,4.925],[5.925,IN],[4.075,IN]],
   desc:'Schody do U: od chodby stoupají na jih, za otočkou na sever a vyúsťují v podkroví. Nad nimi střešní okno.'},
- {id:'d1',lvl:1,name:'Dětský pokoj 1',area:'≈ 11,7 m²',floor:'oak',lab:[2.4,2.75],
+ {id:'d1',lvl:1,name:'Dětský pokoj 1',area:'≈ 11,2 m²',floor:'oak',lab:[2.25,2.75],
   poly:[[W,W],[XA-h,W],[XA-h,YN-h],[W,YN-h]],
-  desc:'Okno na sever do zahrady, postel 90 × 200, stůl pod oknem a skříň.'},
- {id:'d2',lvl:1,name:'Dětský pokoj 2',area:'≈ 11,5 m²',floor:'oak',lab:[5.8,2.75],
-  poly:[[XA+h,W],[XB-h,W],[XB-h,YN-h],[XA+h,YN-h]],
-  desc:'Okno na sever do zahrady, postel 90 × 200, stůl pod oknem a skříň. Kousek od příčky prochází komín od krbu.'},
- {id:'l2',lvl:1,name:'Ložnice 2',area:'≈ 12,8 m²',floor:'oak',lab:[8.5,1.8],
-  poly:[[XB+h,W],[EX,W],[EX,YS-h],[XE+h,YS-h],[XE+h,YN-h],[XB+h,YN-h]],
-  desc:'Okno na sever, postel 180 × 200 čelem ke štítové zdi, šatní skříně 1,9 m ve výklenku u chodby.'},
+  desc:'Okna na sever do zahrady a na západ do štítu, postel 90 × 200, stůl pod oknem a skříň.'},
+ {id:'d2',lvl:1,name:'Dětský pokoj 2',area:'≈ 11,3 m²',floor:'oak',lab:[5.6,2.4],
+  poly:[[XA+h,W],[XB-h,W],[XB-h,YJ-h],[XBS-h,YJ-h],[XBS-h,YN-h],[XA+h,YN-h]],
+  desc:'Okno na sever do zahrady, postel 90 × 200, stůl pod oknem a skříň. Komín od krbu je přistavěný k příčce, která u něj uskočí.'},
+ {id:'l2',lvl:1,name:'Ložnice 2',area:'≈ 13,3 m²',floor:'oak',lab:[8.5,1.8],
+  poly:[[XB+h,W],[EX,W],[EX,YS-h],[XE+h,YS-h],[XE+h,YN-h],[XBS+h,YN-h],[XBS+h,YJ+h],[XB+h,YJ+h]],
+  desc:'Okno na sever, postel 180 × 200 čelem ke štítové zdi, šatní skříně 1,9 m ve výklenku u chodby. U dveří kout pro police.'},
  {id:'chodba',lvl:1,name:'Chodba',area:'≈ 6,6 m²',floor:'oak',lab:[7.3,4.4],
   poly:[[XW+h,YN+h],[XE-h,YN+h],[XE-h,YS-h],[XW+h,YS-h]],
   desc:'Ze schodů se vychází na sever do chodby, odkud vedou dveře do všech místností.'},
@@ -327,8 +376,8 @@ function wall(ax,c1,c2,a,b,z1,z2,ops,caps){
 /* vnitrni pricky podle pudorysu verze 51 */
 const DOOR=(a,b)=>({a:a,b:b,s:0,t:2.0});
 const IW=[
- ['x',1.97-h,1.97+h,W,3.05+h],
- ['y',3.05-h,3.05+h,1.97-h,3.8+h],
+ ['x',2.32-h,2.32+h,W,3.05+h],
+ ['y',3.05-h,3.05+h,2.32-h,3.8+h],
  ['y',6.5-h,6.5+h,W,3.8+h],
  ['x',3.8-h,3.8+h,3.05-h,6.5+h,[DOOR(3.125,3.925)]],
  ['y',4.0-h,4.0+h,3.8-h,5.0+h,[DOOR(3.9,4.9)]],
@@ -340,7 +389,7 @@ const IW=[
  ['y',4.925,5.075,5.0,6.43]
 ];
 /* kridla dveri v otevrene poloze: [x, y, smer x, smer y, sirka, vyska] */
-const LEAVES=[[W,2.07,1,0,1.0,2.1],[3.15,3.725,0,-1,0.8,2.0],[3.9,5.075,0,1,0.9,2.0],[7.075,5.9,1,0,0.75,2.0],[4.075,3.92,1,0,1.0,2.0]];
+const LEAVES=[[W,2.42,1,0,1.0,2.1],[3.15,3.725,0,-1,0.8,2.0],[3.9,5.075,0,1,0.9,2.0],[7.075,5.9,1,0,0.75,2.0],[4.075,3.92,1,0,1.0,2.0]];
 
 function roofCalc(){
   const p=S.pitch*Math.PI/180,t=Math.tan(p),T=0.3/Math.cos(p);
@@ -360,13 +409,12 @@ function furniture(zI){
   box(1.85,6.95,2.45,IN,0,0.8,M.cab);box(1.85,6.95,2.45,IN,0.8,0.86,M.ceram);box(1.92,7.38,2.38,7.395,1.1,1.8,M.mirror);
   box(3.3,7.2,3.7,IN,0,0.85,M.ceram);cyl(3.5,6.98,0,0.4,0.18,M.ceram,1.3);
   /* zadveri: skrin na bundy za dvermi, naproti botnik a lavice s vesaky, zrcadlo */
-  box(0.45,3.15,1.05,4.925,0,2.2,M.cab);
-  box(2.575,2.045,2.975,2.745,0,1.0,M.cab);box(2.595,2.065,2.955,2.725,1.0,1.03,M.cabDark);
-  box(2.575,2.745,2.975,3.725,0,0.45,M.wood);
-  for(const vy of [2.9,3.15,3.4,3.65])box(2.93,vy-0.02,2.975,vy+0.02,1.68,1.72,M.cabDark);
+  box(0.45,3.5,1.05,4.925,0,2.2,M.cab);
+  box(2.575,2.395,2.975,3.725,0,0.4,M.cab);box(2.575,2.395,2.975,3.725,0.4,0.45,M.wood);
+  for(const vy of [2.6,2.95,3.3,3.6])box(2.93,vy-0.02,2.975,vy+0.02,1.68,1.72,M.cabDark);
   box(1.3,4.91,2.4,4.925,0.9,1.9,M.mirror);
   /* loznice: satni skrin misto satny */
-  box(0.45,1.295,3.05,1.895,0,2.2,M.cab);
+  box(0.45,1.645,3.05,2.245,0,2.2,M.cab);
   box(4.425,1.0,6.425,2.8,0,0.32,M.bedF);box(4.475,1.05,6.35,2.75,0.32,0.52,M.linen);
   box(4.45,1.03,5.95,2.77,0.52,0.6,M.duvet);box(6.0,1.1,6.34,1.85,0.52,0.66,M.pillow);box(6.0,1.95,6.34,2.7,0.52,0.66,M.pillow);
   box(6.35,1.0,6.425,2.8,0.32,1.05,M.bedF);
@@ -402,8 +450,8 @@ function atticFurniture(){
   const bed1=(x1,y1,x2,y2)=>{box(x1,y1,x2,y2,z,z+0.3,M.bedF);box(x1+0.03,y1+0.03,x2-0.03,y2-0.03,z+0.3,z+0.48,M.linen);box(x1+0.02,y1+0.55,x2-0.02,y2-0.02,z+0.48,z+0.55,M.duvet);box(x1+0.1,y1+0.08,x2-0.1,y1+0.45,z+0.48,z+0.6,M.pillow);};
   const desk=(x1,x2)=>{box(x1,W,x2,W+0.6,z+0.72,z+0.76,M.table);for(const x of [x1+0.03,x2-0.07])for(const y of [W+0.03,W+0.53])box(x,y,x+0.04,y+0.04,z,z+0.72,M.table);};
   /* detske pokoje */
-  bed1(W,W,W+0.9,W+2.0);desk(1.63,2.83);box(XA-h-0.6,W,XA-h,1.95,z,z+2.2,M.cab);
-  box(XA+h,W,XA+h+0.6,1.95,z,z+2.2,M.cab);desk(5.34,6.54);bed1(XB-h-0.9,W,XB-h,W+2.0);
+  bed1(W,W,W+0.9,W+2.0);desk(1.56,2.76);box(XA-h-0.6,W,XA-h,1.95,z,z+2.2,M.cab);
+  box(XA+h,W,XA+h+0.6,1.95,z,z+2.2,M.cab);desk(5.2,6.4);bed1(XB-h-0.9,W,XB-h,W+2.0);
   /* loznice 2 */
   box(9.05,0.95,EX,2.75,z,z+0.32,M.bedF);box(9.1,1.0,EX-0.05,2.7,z+0.32,z+0.52,M.linen);box(9.08,0.98,10.55,2.72,z+0.52,z+0.6,M.duvet);
   box(10.65,1.05,11.0,1.8,z+0.52,z+0.66,M.pillow);box(10.65,1.9,11.0,2.65,z+0.52,z+0.66,M.pillow);box(EX-0.075,0.95,EX,2.75,z+0.32,z+1.05,M.bedF);
@@ -415,7 +463,7 @@ function atticFurniture(){
   box(W,5.3,W+0.5,5.9,z,z+0.8,M.cab);box(W,5.3,W+0.5,5.9,z+0.8,z+0.86,M.ceram);box(W,5.38,W+0.015,5.82,z+1.1,z+1.8,M.mirror);
   box(2.2,6.65,4.0-h,IN,z,z+0.55,M.ceram);box(2.3,6.73,3.825,7.32,z+0.551,z+0.556,M.tray);
   /* dvere podkrovi */
-  for(const L of [[3.95,YN-h,-1],[4.3,YN-h,-1],[8.0,YN-h,-1],[3.65,YS+h,1],[6.3,YS+h,1]])box(L[0]-0.02,L[1],L[0]+0.02,L[1]+L[2]*0.8,z+0.02,z+2.0,M.door);
+  for(const L of [[3.8,YN-h,-1],[4.3,YN-h,-1],[8.0,YN-h,-1],[3.65,YS+h,1],[6.3,YS+h,1]])box(L[0]-0.02,L[1],L[0]+0.02,L[1]+L[2]*0.8,z+0.02,z+2.0,M.door);
 }
 function chair(cx,y1,y2,side){
   box(cx-0.21,y1,cx+0.21,y2,0.43,0.47,M.table);
@@ -444,9 +492,9 @@ function build(){
   box(-1.2,-3,HW,0,-0.05,0.005,M.pave);
   for(const r of ROOMS)if(r.lvl===0){const m=prism(r.poly,0,0.02,r.floor==='tile'?M.tile:M.oak);m.userData.room=r.id;if(gf)floors.push(m);}
   /* obvodove zdi */
-  wall('x',0,W,0,HW,0,zE,[{a:0.74,b:1.34,s:1.4,t:2.1,win:1},{a:2.7,b:4.2,s:0,t:2.2,win:1},{a:7.375,b:9.875,s:0,t:2.2,win:1}],caps);
+  wall('x',0,W,0,HW,0,zE,[{a:2.7,b:4.2,s:0,t:2.2,win:1},{a:7.375,b:9.875,s:0,t:2.2,win:1}],caps);
   wall('x',IN,HD,0,HW,0,zE,[{a:2.45,b:3.45,s:1.2,t:2.1,win:1},{a:8.55,b:9.55,s:1.2,t:2.1,win:1}],caps);
-  wall('y',0,W,W,IN,0,zE,[{a:2.045,b:3.045,s:0,t:2.1},{a:5.85,b:6.45,s:1.5,t:2.1,win:1}],caps);
+  wall('y',0,W,W,IN,0,zE,[{a:0.75,b:1.65,s:1.2,t:2.1,win:1},{a:2.395,b:3.395,s:0,t:2.1},{a:5.85,b:6.45,s:1.5,t:2.1,win:1}],caps);
   wall('y',EX,HW,W,IN,0,zE,[],caps);
   for(const w of IW)wall(w[0],w[1],w[2],w[3],w[4],0,zI,w[5],caps);
   furniture(zI);stairs();
@@ -482,7 +530,10 @@ function build(){
   car(-3.6,-4.7,M.carA);
   box(-1.28,0,-1.12,HD,2.38,2.5,M.wood);box(-1.3,0,0,HD,2.5,2.54,M.canopy);
   /* stríška drzi jen na zdi: tahla kotvena do fasady, bez sloupu */
-  for(const y of [0.35,2.0,4.0,5.8,7.5])pipe([[0,y,gf?2.6:3.3],[-1.22,y,2.52]],0.018,M.rail);
+  for(const y of [0.35,2.0,3.9,5.0,6.4,7.5])pipe([[0,y,gf?2.6:3.3],[-1.22,y,2.52]],0.018,M.rail);
+  /* venkovni jednotka TC na konzolach nad striskou, hned za technickou mistnosti (v68) */
+  box(-0.45,5.2,-0.05,6.2,2.66,3.46,M.appl);box(-0.5,5.3,0,5.36,2.6,2.66,M.rail);box(-0.5,6.04,0,6.1,2.6,2.66,M.rail);
+  {const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.27,0.02,28),M.black);fan.rotation.z=Math.PI/2;fan.position.set(-0.46,3.06,5.55);add(fan);}
   /* okoli */
   if(S.site){
     box(0,HD+0.05,HW,HD+1.0,-0.05,0.0,M.gravel);
@@ -522,16 +573,17 @@ function build(){
     for(const r of ROOMS)if(r.lvl===1){const f=prism(r.poly,AF-0.02,AF,r.floor==='tile'?M.tile:M.oak);f.userData.room=r.id;if(S.mode==='attic')floors.push(f);}
     /* severni stena podkrovi s okny pokoju */
     const zN=R.rz(0);
-    wall('x',0,W,0,HW,AF,zN,[{a:1.63,b:2.83,s:AF+0.9,t:AF+2.1,win:1},{a:5.34,b:6.54,s:AF+0.9,t:AF+2.1,win:1},{a:8.86,b:10.06,s:AF+0.9,t:AF+2.1,win:1}],false);
+    wall('x',0,W,0,HW,AF,zN,[{a:1.56,b:2.76,s:AF+0.9,t:AF+2.1,win:1},{a:5.2,b:6.4,s:AF+0.9,t:AF+2.1,win:1},{a:8.86,b:10.06,s:AF+0.9,t:AF+2.1,win:1}],false);
     if(R.rz(W)>zN+1e-3)profile([[0,zN],[W,zN],[W,R.rz(W)]],0,HW,M.wall);
     /* jizni nadezdivka */
     profile([[IN,AF],[HD,AF],[HD,R.rz(HD)],[IN,R.rz(IN)]],0,HW,M.wall);
     /* zapadni stit s oknem koupelny */
     const gp=[[0,AF],[HD,AF],[HD,R.rz(HD)]];if(R.yr>0&&R.yr<HD)gp.push([R.yr,R.rz(R.yr)]);gp.push([0,R.rz(0)]);
-    const wz1=AF+1.2,wz2=AF+2.0;
-    profileH(gp,[[[4.0,wz1],[4.7,wz1],[4.7,wz2],[4.0,wz2]]],0,W,M.wall);
-    box(W/2-0.012,4.0,W/2+0.012,4.7,wz1,wz2,M.glass);
-    for(const f of [[4.0,4.05,wz1,wz2],[4.65,4.7,wz1,wz2],[4.0,4.7,wz1,wz1+0.05],[4.0,4.7,wz2-0.05,wz2]])box(W/2-0.035,f[0],W/2+0.035,f[1],f[2],f[3],M.frame);
+    /* dve okna 0,9 × 0,9 m soumerne podle hrebene: detsky pokoj 1 a koupelna (v5) */
+    const wz1=AF+1.2,wz2=AF+2.1,GW=[[0.75,1.65],[4.29,5.19]];
+    profileH(gp,GW.map(g=>[[g[0],wz1],[g[1],wz1],[g[1],wz2],[g[0],wz2]]),0,W,M.wall);
+    for(const g of GW){const a=g[0],b=g[1],c=(a+b)/2;box(W/2-0.012,a,W/2+0.012,b,wz1,wz2,M.glass);
+      for(const f of [[a,a+0.05,wz1,wz2],[b-0.05,b,wz1,wz2],[a,b,wz1,wz1+0.05],[a,b,wz2-0.05,wz2],[c-0.025,c+0.025,wz1,wz2]])box(W/2-0.035,f[0],W/2+0.035,f[1],f[2],f[3],M.frame);}
     /* stitova pozarni zed k casti b: konci 0,3 m nad obema strechami */
     const fwTop=y=>Math.max(R.rz(y)+R.T,S.partb?bRoof(y)+R.T:0)+0.3,fw=[[0,AF],[HD,AF]],cp=[];
     for(let k=80;k>=0;k--){const y=HD*k/80;fw.push([y,fwTop(y)]);}
@@ -543,11 +595,11 @@ function build(){
     /* pricky podkrovi: do 2,6 m nad podlahou, pod sikminou nize */
     const zt=y=>Math.min(R.rz(y),ZA);
     const AD=(a,b)=>({a:a,b:b,s:AF,t:AF+2.0});
-    wall('x',YN-h,YN+h,W,XE+h,AF,zt(YN),[AD(3.15,3.95),AD(4.3,5.1),AD(8.0,8.8)],false);
+    wall('x',YN-h,YN+h,W,XE+h,AF,zt(YN),[AD(3.0,3.8),AD(4.3,5.1),AD(8.0,8.8)],false);
     wall('x',YS-h,YS+h,XW-h,4.0+h,AF,zt(YS),[AD(2.85,3.65)],false);
     wall('x',YS-h,YS+h,6.0-h,EX,AF,zt(YS),[AD(6.3,7.1)],false);
     const wallY=(x,y1,y2)=>{const n=Math.max(1,Math.ceil((y2-y1)/0.1)),q=[[y1,AF],[y2,AF]];for(let i=n;i>=0;i--){const y=y1+(y2-y1)*i/n;q.push([y,zt(y)]);}profile(q,x-h,x+h,M.wall);};
-    wallY(XA,W,YN-h);wallY(XB,W,YN-h);wallY(XW,YN+h,YS-h);wallY(XE,YN+h,YS-h);wallY(4.0,YS-h,IN);wallY(6.0,YS-h,IN);
+    wallY(XA,W,YN-h);wallY(XB,W,YJ+h);wall('x',YJ-h,YJ+h,XBS-h,XB+h,AF,zt(YJ),[],false);wallY(XBS,YJ-h,YN-h);wallY(XW,YN+h,YS-h);wallY(XE,YN+h,YS-h);wallY(4.0,YS-h,IN);wallY(6.0,YS-h,IN);
     atticFurniture();
     /* zabradli nad spodnim ramenem schodu */
     const z1=AF,z2=AF+1.0;
@@ -592,7 +644,8 @@ function mkLabel(txt,sub,p,kind,when){
 const isGF=()=>S.mode==='gf';
 for(const r of ROOMS)mkLabel(r.id==='schody'?'Schodiště':r.name,r.id==='schody'?'':r.area,[r.lab[0],r.lab[1],(r.lvl?AF:0)+(r.id==='schody'?1.6:0.5)],'',r.lvl?()=>S.mode==='attic':isGF);
 mkLabel('krb','',[7.35,2.99,1.35],'mark',isGF);
-mkLabel('Vchod','',[-0.05,2.55,2.3],'site',()=>true);
+mkLabel('Vchod','',[-0.05,2.9,2.3],'site',()=>true);
+mkLabel('TČ venku','',[-0.25,5.7,3.75],'site',()=>true);
 mkLabel('Brána 3 m','',[-2.7,3.85,2.05],'site',()=>true);
 mkLabel('Branka','',[-0.6,4.0,1.75],'site',()=>true);
 mkLabel('Stříška 1,2 m','jen na zdi, bez sloupů',[-0.6,6.6,2.85],'site',()=>true);
@@ -707,6 +760,7 @@ applyTheme();setSun();build();syncUI();goView(S.view,true);
 loading.remove();
 function loop(t){
   requestAnimationFrame(loop);
+  if(document.body.classList.contains('d2'))return;
   if(tw){const k=Math.min(1,(t-tw.s)/tw.d),e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null;}
   ctl.update();renderer.render(scene,cam);updateLabels();
 }
