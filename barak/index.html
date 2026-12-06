@@ -99,7 +99,7 @@ body.d2 #d2{display:block}
 <body>
 <header>
   <h1>Část a – 3D model a výkresy</h1>
-  <p>Přízemí podle půdorysu verze 69, podkroví podle verze 6, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <p>Přízemí podle půdorysu verze 69, podkroví podle verze 7, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
   <nav aria-label="Zobrazení"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
 </header>
 <main>
@@ -165,7 +165,7 @@ body.d2 #d2{display:block}
         <li><i style="background:#d35400"></i>teplovzdušný rozvod od krbu pod stropem v kastlíku</li>
         <li><i style="background:#148f77"></i>přívod vzduchu ke krbu v podlaze</li>
         <li><i style="background:#8cc2e8"></i>okna a francouzská okna</li>
-        <li><i style="background:#4f6b80"></i>střešní okna (4 do ulice)</li>
+        <li><i style="background:#4f6b80"></i>střešní okna (2 do ulice)</li>
         <li><i style="background:#d08b10"></i>v podkroví výška 1,2 m</li>
         <li><i style="background:#2f8f5b"></i>v podkroví výška 2,3 m</li>
       </ul>
@@ -182,11 +182,11 @@ body.d2 #d2{display:block}
     <h2>Půdorysy</h2>
     <figure><figcaption>Přízemí – verze 69<a href="2d/prizemi_v69.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/prizemi_v69.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, verze 69: zádveří se vstupem ze západu, ložnice s oknem na západ, technická místnost s koupelnou, schodiště, spíž, obývák s kuchyní a krbem, rozvod teplého vzduchu od krbu v kastlíku pod stropem, pergola na sever."></figure>
-    <figure><figcaption>Podkroví – verze 6<a href="2d/podkrovi_v6.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
-      <img src="2d/podkrovi_v6.png" width="2339" height="1450" loading="lazy" alt="Půdorys podkroví, verze 6: dva dětské pokoje a ložnice 2 na sever, koupelna, chodba a sklad na jih, komín u příčky mezi dětským pokojem 2 a ložnicí 2."></figure>
+    <figure><figcaption>Podkroví – verze 7<a href="2d/podkrovi_v7.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/podkrovi_v7.png" width="2339" height="1450" loading="lazy" alt="Půdorys podkroví, verze 7: dva dětské pokoje a ložnice 2 na sever, koupelna, chodba a sklad na jih, komín u příčky mezi dětským pokojem 2 a ložnicí 2, dvě střešní okna (koupelna a sklad)."></figure>
     <h2>Pohledy</h2>
     <figure><figcaption>Pohled jižní – z ulice<a href="2d/pohled_jih.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
-      <img src="2d/pohled_jih.png" width="3163" height="1741" loading="lazy" alt="Pohled jižní z ulice s výškovými kótami: hřeben +7,960, okap +3,050, komín +8,820, štítová zeď +8,320, čtyři střešní okna."></figure>
+      <img src="2d/pohled_jih.png" width="3163" height="1741" loading="lazy" alt="Pohled jižní z ulice s výškovými kótami: hřeben +7,960, okap +3,050, komín +8,820, štítová zeď +8,320, dvě střešní okna."></figure>
     <figure><figcaption>Pohled severní – ze zahrady<a href="2d/pohled_sever.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/pohled_sever.png" width="3163" height="1741" loading="lazy" alt="Pohled severní ze zahrady: pergola 12,7 m, dvě francouzská okna, tři okna v podkroví, okap +4,690."></figure>
     <figure><figcaption>Pohled západní – od příjezdu (štít se vstupem)<a href="2d/pohled_zapad.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
@@ -233,7 +233,7 @@ const ROOMS=[
   desc:'Police na západní a jižní stěně, dveře z kuchyně.'},
  {id:'schody',lvl:0,name:'Schodiště do podkroví',area:'≈ 4,4 m²',floor:'oak',lab:[5.0,5.6],
   poly:[[4.075,4.925],[5.925,4.925],[5.925,IN],[4.075,IN]],
-  desc:'Schody do U: od chodby stoupají na jih, za otočkou na sever a vyúsťují v podkroví. Nad nimi střešní okno.'},
+  desc:'Schody do U: od chodby stoupají na jih, za otočkou na sever a vyúsťují v podkroví.'},
  {id:'d1',lvl:1,name:'Dětský pokoj 1',area:'≈ 11,2 m²',floor:'oak',lab:[2.25,2.75],
   poly:[[W,W],[XA-h,W],[XA-h,YN-h],[W,YN-h]],
   desc:'Okna na sever do zahrady a na západ do štítu, postel 90 × 200, stůl pod oknem a skříň.'},
@@ -251,7 +251,7 @@ const ROOMS=[
   desc:'Přímo nad koupelnou v přízemí, rozvody vedou nad sebou. Sprcha a WC ve vysoké části, umyvadlo u štítu, vana pod šikminou. Okno ve štítu na západ a střešní okno nad vanou.'},
  {id:'sklad',lvl:1,name:'Sklad',area:'≈ 11,6 m²',floor:'oak',lab:[8.0,6.4],
   poly:[[6.0+h,YS+h],[EX,YS+h],[EX,IN],[6.0+h,IN]],
-  desc:'Pod šikminou u ulice, dvě střešní okna.'}
+  desc:'Pod šikminou u ulice, jedno střešní okno.'}
 ];
 const roomList=$('#rooms');
 roomList.innerHTML=[0,1].map(l=>'<li class="cap">'+(l?'Podkroví':'Přízemí')+'</li>'+ROOMS.filter(r=>r.lvl===l).map(r=>'<li><button type="button" data-id="'+r.id+'" id="room-'+r.id+'"><span>'+r.name+'</span><span id="ra-'+r.id+'">'+r.area+'</span></button></li>').join('')).join('');
@@ -654,9 +654,9 @@ function build(){
       if(ye>yr)profile([[yr,R.sL(yr)],[ye,R.sL(ye)],[ye,R.sL(ye)+T],[yr,R.sL(yr)+T]],-0.35,EX,m);
       if(yr>yn)profile([[yn,R.nL(yn)],[yr,R.nL(yr)],[yr,R.nL(yr)+T],[yn,R.nL(yn)+T]],-0.35,EX,m);
       if(S.mode!=='attic')box(-0.35,yr-0.12,EX,yr+0.12,R.rz(yr)+T-0.04,R.rz(yr)+T+0.07,M.ridge);
-      /* 4 stresni okna do ulice, osy po ~2 m (krajni nad okny v prizemi) */
+      /* 2 stresni okna do ulice (v7: jen krajni – koupelna a sklad), osy nad okny v prizemi */
       const gm=S.mode==='attic'?M.glass:M.rglass,y1=6.2,y2=7.1;
-      if(y1>yr)for(const ax of [2.95,5.0,7.0,9.05]){
+      if(y1>yr)for(const ax of [2.95,9.05]){
         const a=ax-0.39,b=ax+0.39,i1=y1+0.07,i2=y2-0.07;
         profile([[y1,R.sL(y1)+T-0.03],[y2,R.sL(y2)+T-0.03],[y2,R.sL(y2)+T+0.04],[y1,R.sL(y1)+T+0.04]],a,b,M.frame);
         profile([[i1,R.sL(i1)+T+0.04],[i2,R.sL(i2)+T+0.04],[i2,R.sL(i2)+T+0.055],[i1,R.sL(i1)+T+0.055]],a+0.07,b-0.07,gm);
