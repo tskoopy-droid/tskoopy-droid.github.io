@@ -99,7 +99,7 @@ body.d2 #d2{display:block}
 <body>
 <header>
   <h1>Část a – 3D model a výkresy</h1>
-  <p>Přízemí podle půdorysu verze 68, podkroví podle verze 6, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <p>Přízemí podle půdorysu verze 69, podkroví podle verze 6, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
   <nav aria-label="Zobrazení"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
 </header>
 <main>
@@ -160,7 +160,7 @@ body.d2 #d2{display:block}
     <section class="grp">
       <h2>Legenda</h2>
       <ul class="lg">
-        <li><i style="background:#d35400"></i>teplovzdušný rozvod od krbu pod stropem</li>
+        <li><i style="background:#d35400"></i>teplovzdušný rozvod od krbu pod stropem v kastlíku</li>
         <li><i style="background:#148f77"></i>přívod vzduchu ke krbu v podlaze</li>
         <li><i style="background:#8cc2e8"></i>okna a francouzská okna</li>
         <li><i style="background:#4f6b80"></i>střešní okna (4 do ulice)</li>
@@ -178,8 +178,8 @@ body.d2 #d2{display:block}
       <a class="btn" href="2d/cast_a_podklad_projektant.pdf" target="_blank" rel="noopener">PDF pro projektanta (6 stran A4)</a>
     </div>
     <h2>Půdorysy</h2>
-    <figure><figcaption>Přízemí – verze 68<a href="2d/prizemi_v68.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
-      <img src="2d/prizemi_v68.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, verze 68: zádveří se vstupem ze západu, ložnice s oknem na západ, technická místnost s koupelnou, schodiště, spíž, obývák s kuchyní a krbem, pergola na sever."></figure>
+    <figure><figcaption>Přízemí – verze 69<a href="2d/prizemi_v69.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
+      <img src="2d/prizemi_v69.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, verze 69: zádveří se vstupem ze západu, ložnice s oknem na západ, technická místnost s koupelnou, schodiště, spíž, obývák s kuchyní a krbem, rozvod teplého vzduchu od krbu v kastlíku pod stropem, pergola na sever."></figure>
     <figure><figcaption>Podkroví – verze 6<a href="2d/podkrovi_v6.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/podkrovi_v6.png" width="2339" height="1450" loading="lazy" alt="Půdorys podkroví, verze 6: dva dětské pokoje a ložnice 2 na sever, koupelna, chodba a sklad na jih, komín u příčky mezi dětským pokojem 2 a ložnicí 2."></figure>
     <h2>Pohledy</h2>
@@ -219,7 +219,7 @@ const ROOMS=[
   desc:'Krb a TV na zdi ložnice, pohovka u východní zdi 3,5 m od TV. Francouzské okno 2,5 m do zahrady, kudy se nosí dřevo ke krbu. Jídelní stůl pro šest. Kuchyňská linka do L: na jižní zdi lednice a dřez pod oknem, u východní zdi varná deska.'},
  {id:'loznice',lvl:0,name:'Ložnice',area:'≈ 15,6 m²',floor:'oak',lab:[3.7,2.6],
   poly:[[W,W],[6.425,W],[6.425,3.725],[3.125,3.725],[3.125,2.245],[W,2.245]],
-  desc:'Šatní skříň 2,6 × 0,6 m, příčka za ní posunutá k jihu, takže před skříní je 1,2 m na otevírání. Postel 180 × 200 čelem k východní zdi, mělká komoda 2,5 × 0,3 m. Francouzské okno 1,5 m na sever a okno 0,9 m na západ. Průduch teplovzdušného rozvodu u krbové zdi.'},
+  desc:'Šatní skříň 2,6 × 0,6 m, příčka za ní posunutá k jihu, takže před skříní je 1,2 m na otevírání. Postel 180 × 200 čelem k východní zdi, mělká komoda 2,5 × 0,3 m. Francouzské okno 1,5 m na sever a okno 0,9 m na západ. Průduch teplovzdušného rozvodu u krbové zdi, rozvod vede pod stropem v kastlíku ze sádrokartonu (nebo ve stropu, pokud to konstrukce dovolí).'},
  {id:'zadveri',lvl:0,name:'Zádveří',area:'≈ 7,4 m²',floor:'tile',lab:[1.9,4.2],
   poly:[[W,2.395],[2.975,2.395],[2.975,3.875],[3.925,3.875],[3.925,4.925],[W,4.925]],
   desc:'Vchod ze západu z chodníku pod stříškou. Za dveřmi skříň na bundy 1,4 m, naproti lavice s botníkem pod sedákem a věšáky, zrcadlo u dveří do technické. Dveře do ložnice, do technické místnosti a do obýváku.'},
@@ -284,7 +284,7 @@ const M={
  glass:std('#8cc2e8',0.1,{transparent:true,opacity:0.32,depthWrite:false}),frame:std('#4d5761',0.6),door:std('#c79f72',0.7),
  slab:std('#bdb8ae',0.95),attic:std('#e4d6b8',0.85),roof:std('#b5523b',0.85),canopy:std('#cfd8dc',0.3,{transparent:true,opacity:0.45,depthWrite:false,side:THREE.DoubleSide}),
  roofT:std('#d9b3a6',0.85,{transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide}),ridge:std('#8f3f2d',0.8),
- duct:std('#d35400',0.5),air:std('#148f77',0.6),vent:std('#fdf1e7',0.6),
+ duct:std('#d35400',0.5),air:std('#148f77',0.6),vent:std('#fdf1e7',0.6),sdk:std('#f3efe8',0.9,{transparent:true,opacity:0.5,depthWrite:false}),
  grass:std('#cfdcb6',1),pave:std('#dcd7cd',1),asph:std('#8c9095',1),gravel:std('#cdc5b4',1),mark:std('#f4f4f0',1),
  wood:std('#a8805a',0.8),table:std('#b88f66',0.7),pole:std('#7b6a5a',0.9),partB:std('#c9c6c0',0.95),
  carA:std('#9aa6ae',0.5),carB:std('#c8baa3',0.5),rail:std('#4d5761',0.5),
@@ -501,11 +501,13 @@ function build(){
   /* kour z krbu: v prizemi roura, nad stropem komin pres podkrovi a strechu */
   if(!low)box(6.7,2.84,7.0,3.14,1.2,GH,M.krb);
   if(!gf){const top=R.rz(2.99)+R.T+0.8;box(6.6,2.765,7.05,3.215,GH,top,M.brick);box(6.56,2.725,7.09,3.255,top,top+0.08,M.krb);}
+  /* sadrokartonovy kastlik 25 x 25 cm pod stropem kolem rozvodu od krbu (v69), spodek +2,35 */
+  if(!low)for(const b of [[6.175,2.80,6.425,3.725],[3.675,3.475,6.175,3.725],[3.675,3.875,3.925,4.925],[3.675,5.075,3.925,6.42]])box(b[0],b[1],b[2],b[3],2.35,GH,M.sdk);
   /* rozvody */
   if(S.duct){
-    const zD=2.42;
-    pipe([[6.8,2.92,1.2],[6.8,2.92,zD],[6.35,2.92,zD],[6.35,3.68,zD],[3.85,3.68,zD],[3.85,6.3,zD]],0.075,M.duct);
-    for(const v of [[6.35,2.92],[3.85,6.3]])box(v[0]-0.12,v[1]-0.12,v[0]+0.12,v[1]+0.12,zD-0.13,zD-0.08,M.vent);
+    const zD=2.475;
+    pipe([[6.8,2.92,1.2],[6.8,2.92,zD],[6.30,2.92,zD],[6.30,3.60,zD],[3.80,3.60,zD],[3.80,6.3,zD]],0.075,M.duct);
+    for(const v of [[6.30,2.92],[3.80,6.3]])box(v[0]-0.11,v[1]-0.11,v[0]+0.11,v[1]+0.11,2.335,2.35,M.vent);
     box(6.97,-0.05,7.09,2.56,0.02,0.032,M.air);box(6.85,-0.06,7.21,0,0.12,0.32,M.air);
   }
   /* pergola a posezeni */
