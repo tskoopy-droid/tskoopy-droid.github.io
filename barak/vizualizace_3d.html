@@ -213,8 +213,8 @@ const $=s=>document.querySelector(s);
 const view=$('#view'),labelsEl=$('#labels'),loading=$('#loading'),hint=$('#hint'),info=$('#info');
 const HW=11.5,HD=7.85,W=0.45,IN=HD-W,EX=HW-W,h=0.075,GH=2.6,AF=2.85,CX=HW/2,CY=HD/2;
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
-const KEY='castA3d-v1';
-let S={mode:'gf',roof:true,labels:true,duct:true,site:true,partb:true,low:false,pitch:40,hn:2.6,hs:1.0,sun:15,bl:40,sel:null,view:'3d'};
+const KEY='castA3d-v2';
+let S={mode:'gf',roof:true,labels:false,duct:true,site:true,partb:true,low:false,pitch:40,hn:2.6,hs:1.0,sun:15,bl:40,sel:null,view:'3d'};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
