@@ -154,8 +154,10 @@ body.d2 #d2{display:block}
       </div>
     </section>
     <section class="grp">
-      <h2>Slunce</h2>
+      <h2>Slunce a žaluzie</h2>
       <div class="sl"><label for="r-sun">Denní doba <output id="o-sun"></output></label><input type="range" id="r-sun" min="6" max="20" step="1"></div>
+      <div class="sl"><label for="r-bl">Venkovní žaluzie stažené <output id="o-bl"></output></label><input type="range" id="r-bl" min="0" max="100" step="10"></div>
+      <p class="note">Venkovní žaluzie s boxem schovaným v nadpraží na všech oknech, na střešních oknech venkovní rolety.</p>
     </section>
     <section class="grp">
       <h2>Legenda</h2>
@@ -208,7 +210,7 @@ const view=$('#view'),labelsEl=$('#labels'),loading=$('#loading'),hint=$('#hint'
 const HW=11.5,HD=7.85,W=0.45,IN=HD-W,EX=HW-W,h=0.075,GH=2.6,AF=2.85,CX=HW/2,CY=HD/2;
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',');
 const KEY='castA3d-v1';
-let S={mode:'gf',roof:true,labels:true,duct:true,site:true,partb:true,low:false,pitch:40,hn:2.6,hs:1.0,sun:15,sel:null,view:'3d'};
+let S={mode:'gf',roof:true,labels:true,duct:true,site:true,partb:true,low:false,pitch:40,hn:2.6,hs:1.0,sun:15,bl:40,sel:null,view:'3d'};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 
@@ -284,7 +286,7 @@ const M={
  glass:std('#8cc2e8',0.1,{transparent:true,opacity:0.32,depthWrite:false}),frame:std('#4d5761',0.6),door:std('#c79f72',0.7),
  slab:std('#bdb8ae',0.95),attic:std('#e4d6b8',0.85),roof:std('#b5523b',0.85),canopy:std('#cfd8dc',0.3,{transparent:true,opacity:0.45,depthWrite:false,side:THREE.DoubleSide}),
  roofT:std('#d9b3a6',0.85,{transparent:true,opacity:0.16,depthWrite:false,side:THREE.DoubleSide}),ridge:std('#8f3f2d',0.8),
- duct:std('#d35400',0.5),air:std('#148f77',0.6),vent:std('#fdf1e7',0.6),sdk:std('#f3efe8',0.9,{transparent:true,opacity:0.5,depthWrite:false}),
+ duct:std('#d35400',0.5),air:std('#148f77',0.6),vent:std('#fdf1e7',0.6),blind:std('#7a8087',0.5),blindBox:std('#41474d',0.6),sdk:std('#f3efe8',0.9,{transparent:true,opacity:0.5,depthWrite:false}),
  grass:std('#cfdcb6',1),pave:std('#dcd7cd',1),asph:std('#8c9095',1),gravel:std('#cdc5b4',1),mark:std('#f4f4f0',1),
  wood:std('#a8805a',0.8),table:std('#b88f66',0.7),pole:std('#7b6a5a',0.9),partB:std('#c9c6c0',0.95),
  carA:std('#9aa6ae',0.5),carB:std('#c8baa3',0.5),rail:std('#4d5761',0.5),
@@ -371,6 +373,20 @@ function wall(ax,c1,c2,a,b,z1,z2,ops,caps){
   }
   if(b>cur)pcs.push([cur,b,z1,z2]);
   for(const p of pcs){B(p[0],p[1],p[2],p[3],M.wall);if(caps&&Math.abs(p[3]-z2)<1e-6)B(p[0],p[1],z2,z2+0.012,M.cap);}
+}
+
+/* venkovni zaluzie v ostenni okna: kryt boxu nahore, vodici listy po stranach, lamely stazene podle S.bl (0-100 %)
+   ax 'x' / 'y' jako u wall(), face = vnejsi lic zdi, dir = smer dovnitr (+1 / -1) */
+function blind(ax,face,dir,a,b,s,t){
+  const k=Math.max(0,Math.min(1,(+S.bl||0)/100)),q=d=>face+dir*d;
+  const B=(u1,u2,z1,z2,d1,d2,m)=>ax==='x'?box(u1,q(d1),u2,q(d2),z1,z2,m):box(q(d1),u1,q(d2),u2,z1,z2,m);
+  const top=t-0.07,L=a+0.03,Rr=b-0.03;
+  B(a,b,top,t,0.03,0.15,M.blindBox);
+  B(a,L,s,top,0.06,0.12,M.blindBox);B(Rr,b,s,top,0.06,0.12,M.blindBox);
+  if(k<=0){B(L,Rr,top-0.09,top,0.07,0.11,M.blind);return;}
+  const zb=top-(top-s)*k;
+  for(let z=top-0.075;z>zb+0.02;z-=0.08)B(L,Rr,z,z+0.068,0.075,0.105,M.blind);
+  B(L,Rr,zb,zb+0.035,0.07,0.11,M.blindBox);
 }
 
 /* vnitrni pricky podle pudorysu verze 51 */
@@ -496,6 +512,7 @@ function build(){
   wall('x',IN,HD,0,HW,0,zE,[{a:2.45,b:3.45,s:1.2,t:2.1,win:1},{a:8.55,b:9.55,s:1.2,t:2.1,win:1}],caps);
   wall('y',0,W,W,IN,0,zE,[{a:0.75,b:1.65,s:1.2,t:2.1,win:1},{a:2.395,b:3.395,s:0,t:2.1},{a:5.85,b:6.45,s:1.5,t:2.1,win:1}],caps);
   wall('y',EX,HW,W,IN,0,zE,[],caps);
+  if(!low)for(const o of [['x',0,1,2.7,4.2,0,2.2],['x',0,1,7.375,9.875,0,2.2],['x',HD,-1,2.45,3.45,1.2,2.1],['x',HD,-1,8.55,9.55,1.2,2.1],['y',0,1,0.75,1.65,1.2,2.1],['y',0,1,5.85,6.45,1.5,2.1]])blind(...o);
   for(const w of IW)wall(w[0],w[1],w[2],w[3],w[4],0,zI,w[5],caps);
   furniture(zI);stairs();
   /* kour z krbu: v prizemi roura, nad stropem komin pres podkrovi a strechu */
@@ -586,6 +603,8 @@ function build(){
     profileH(gp,GW.map(g=>[[g[0],wz1],[g[1],wz1],[g[1],wz2],[g[0],wz2]]),0,W,M.wall);
     for(const g of GW){const a=g[0],b=g[1],c=(a+b)/2;box(W/2-0.012,a,W/2+0.012,b,wz1,wz2,M.glass);
       for(const f of [[a,a+0.05,wz1,wz2],[b-0.05,b,wz1,wz2],[a,b,wz1,wz1+0.05],[a,b,wz2-0.05,wz2],[c-0.025,c+0.025,wz1,wz2]])box(W/2-0.035,f[0],W/2+0.035,f[1],f[2],f[3],M.frame);}
+    for(const g of GW)blind('y',0,1,g[0],g[1],wz1,wz2);
+    for(const g of [[1.56,2.76],[5.2,6.4],[8.86,10.06]])blind('x',0,1,g[0],g[1],AF+0.9,AF+2.1);
     /* stitova pozarni zed k casti b: konci 0,3 m nad obema strechami */
     const fwTop=y=>Math.max(R.rz(y)+R.T,S.partb?bRoof(y)+R.T:0)+0.3,fw=[[0,AF],[HD,AF]],cp=[];
     for(let k=80;k>=0;k--){const y=HD*k/80;fw.push([y,fwTop(y)]);}
@@ -623,6 +642,9 @@ function build(){
         const a=ax-0.39,b=ax+0.39,i1=y1+0.07,i2=y2-0.07;
         profile([[y1,R.sL(y1)+T-0.03],[y2,R.sL(y2)+T-0.03],[y2,R.sL(y2)+T+0.04],[y1,R.sL(y1)+T+0.04]],a,b,M.frame);
         profile([[i1,R.sL(i1)+T+0.04],[i2,R.sL(i2)+T+0.04],[i2,R.sL(i2)+T+0.055],[i1,R.sL(i1)+T+0.055]],a+0.07,b-0.07,gm);
+        {const r0=y1-0.13,kb=Math.max(0,Math.min(1,(+S.bl||0)/100));
+         profile([[r0,R.sL(r0)+T-0.01],[y1,R.sL(y1)+T-0.01],[y1,R.sL(y1)+T+0.11],[r0,R.sL(r0)+T+0.11]],a,b,M.blindBox);
+         if(kb>0){const ym=i1+(i2-i1)*kb;profile([[i1,R.sL(i1)+T+0.07],[ym,R.sL(ym)+T+0.07],[ym,R.sL(ym)+T+0.085],[i1,R.sL(i1)+T+0.085]],a+0.04,b-0.04,M.blindBox);}}
       }
     }
   }
@@ -715,7 +737,7 @@ function applyTheme(){
 }
 
 /* ---------- ovladani ---------- */
-const ui={low:$('#c-low'),roof:$('#c-roof'),labels:$('#c-labels'),duct:$('#c-duct'),site:$('#c-site'),partb:$('#c-partb'),pitch:$('#r-pitch'),hn:$('#r-hn'),hs:$('#r-hs'),sun:$('#r-sun')};
+const ui={low:$('#c-low'),roof:$('#c-roof'),labels:$('#c-labels'),duct:$('#c-duct'),site:$('#c-site'),partb:$('#c-partb'),pitch:$('#r-pitch'),hn:$('#r-hn'),hs:$('#r-hs'),sun:$('#r-sun'),bl:$('#r-bl')};
 function syncUI(){
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.mode)));
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.view)));
@@ -723,8 +745,8 @@ function syncUI(){
   for(const k of ['low','roof','labels','duct','site','partb'])ui[k].checked=!!S[k];
   ui.low.disabled=S.mode!=='gf';$('#tg-low').classList.toggle('off',S.mode!=='gf');
   ui.roof.disabled=S.mode==='gf';$('#tg-roof').classList.toggle('off',S.mode==='gf');
-  for(const k of ['pitch','hn','hs','sun'])ui[k].value=S[k];
-  $('#o-pitch').textContent=S.pitch+'°';$('#o-hn').textContent=fmt(+S.hn)+' m';$('#o-hs').textContent=fmt(+S.hs)+' m';$('#o-sun').textContent=S.sun+':00';
+  for(const k of ['pitch','hn','hs','sun','bl'])ui[k].value=S[k];
+  $('#o-pitch').textContent=S.pitch+'°';$('#o-hn').textContent=fmt(+S.hn)+' m';$('#o-hs').textContent=fmt(+S.hs)+' m';$('#o-sun').textContent=S.sun+':00';$('#o-bl').textContent=+S.bl?S.bl+' %':'vytažené';
   const r=ROOMS.find(x=>x.id===S.sel);info.textContent='';
   if(!r){info.textContent='Klepněte na místnost v seznamu nebo na její podlahu v modelu.';}
   else{const st=document.createElement('strong');st.textContent=r.name+'  '+r.area;info.append(st,document.createTextNode(r.desc));}
@@ -740,7 +762,7 @@ $('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 roomList.addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.id);});
 for(const k of ['low','roof','labels','duct','site','partb'])ui[k].addEventListener('change',()=>{S[k]=ui[k].checked;if(k!=='labels')build();syncUI();save();});
 let bq=0;const buildSoon=()=>{if(bq)return;bq=requestAnimationFrame(()=>{bq=0;build();});};
-for(const k of ['pitch','hn','hs'])ui[k].addEventListener('input',()=>{S[k]=+ui[k].value;buildSoon();syncUI();save();});
+for(const k of ['pitch','hn','hs','bl'])ui[k].addEventListener('input',()=>{S[k]=+ui[k].value;buildSoon();syncUI();save();});
 ui.sun.addEventListener('input',()=>{S.sun=+ui.sun.value;setSun();syncUI();save();});
 
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
