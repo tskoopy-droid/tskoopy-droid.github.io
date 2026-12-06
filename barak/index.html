@@ -79,7 +79,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
 <body>
 <header>
   <h1>Část a – 3D model</h1>
-  <p>Přízemí podle půdorysu verze 65, podkroví podle verze 4, vedle stará část b. Střecha a výšky jsou orientační.</p>
+  <p>Přízemí podle půdorysu verze 66, podkroví podle verze 4, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
 </header>
 <main>
   <div id="view">
@@ -111,7 +111,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
       <label class="tg" id="tg-roof"><span>Střecha</span><input type="checkbox" id="c-roof"></label>
       <label class="tg"><span>Popisky</span><input type="checkbox" id="c-labels"></label>
       <label class="tg"><span>Rozvody od krbu</span><input type="checkbox" id="c-duct"></label>
-      <label class="tg"><span>Stará část b</span><input type="checkbox" id="c-partb"></label>
+      <label class="tg"><span>Stará část b a zbytek budovy</span><input type="checkbox" id="c-partb"></label>
       <label class="tg"><span>Okolí (ulice, sloup VN)</span><input type="checkbox" id="c-site"></label>
     </section>
     <section class="grp">
@@ -147,7 +147,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
         <li><i style="background:#2f8f5b"></i>v podkroví výška 2,3 m</li>
       </ul>
     </section>
-    <p class="note">Dům 11,5 × 7,85 m, obvodová zeď 45 cm, příčky 15 cm. Světlá výška přízemí 2,6 m, strop 0,25 m. Sklon střechy (podle části b), výšku severní stěny a nadezdívky zatím jen odhaduji, určí je projektant. Část b (stávající, ≈ 19,1 × 9,8 m podle katastru) má výšku jen odhadnutou a novou střechu bez starého vikýře. Mezi a a b je štítová požární zeď, která končí nad střechou.</p>
+    <p class="note">Dům 11,5 × 7,85 m, obvodová zeď 45 cm, příčky 15 cm. Světlá výška přízemí 2,6 m, strop 0,25 m. Sklon střechy (podle části b), výšku severní stěny a nadezdívky zatím jen odhaduji, určí je projektant. Část b (≈ 19,1 × 9,8 m) a zbytek budovy č. 49 (dvě křídla do dvora a zadní hala) jsou podle katastrální mapy, střechy podle leteckého snímku, výšky jen odhad. Část b má novou střechu bez starého vikýře. Mezi a a b je štítová požární zeď, která končí nad střechou.</p>
   </aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -216,12 +216,12 @@ view.insertBefore(renderer.domElement,labelsEl);
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(38,1,0.1,500);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);
-ctl.enableDamping=true;ctl.dampingFactor=0.09;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=3;ctl.maxDistance=75;
+ctl.enableDamping=true;ctl.dampingFactor=0.09;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=3;ctl.maxDistance=130;
 const hemi=new THREE.HemisphereLight(0xffffff,0xb7b0a0,0.62);
 scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,0.9);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-const sc=sun.shadow.camera;sc.left=-27;sc.right=27;sc.top=27;sc.bottom=-27;sc.near=1;sc.far=90;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;
+sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+const sc=sun.shadow.camera;sc.left=-42;sc.right=42;sc.top=42;sc.bottom=-42;sc.near=1;sc.far=170;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;
 scene.add(sun,sun.target);
 
 const std=(c,r,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r===undefined?0.85:r,metalness:0},o||{}));
@@ -240,7 +240,7 @@ const M={
  wood:std('#a8805a',0.8),table:std('#b88f66',0.7),pole:std('#7b6a5a',0.9),partB:std('#c9c6c0',0.95),
  carA:std('#9aa6ae',0.5),carB:std('#c8baa3',0.5),rail:std('#4d5761',0.5),
  sel:std('#e8a23a',0.8,{transparent:true,opacity:0.5,depthWrite:false}),
- l12:std('#d08b10',0.8),rglass:std('#4f6b80',0.15,{metalness:0.35}),wframe:std('#6b4228',0.6),l23:std('#2f8f5b',0.8),ink:std('#1d2329',0.8),mirror:std('#dce8ee',0.15)
+ l12:std('#d08b10',0.8),rglass:std('#4f6b80',0.15,{metalness:0.35}),roofOld:std('#7c8083',0.9),ridgeOld:std('#5d6164',0.8),wframe:std('#6b4228',0.6),l23:std('#2f8f5b',0.8),ink:std('#1d2329',0.8),mirror:std('#dce8ee',0.15)
 };
 ['roofT','wall','cab','cabDark','appl','tc','sofa','bedF','krb','stairs','stairs2','door','brick','partB','wood','table','work','carA','carB','ceram','roof','vent'].forEach(k=>{M[k].userData.edge=true;});
 const EDGE=new THREE.LineBasicMaterial({color:0x5c6166,transparent:true,opacity:0.32});
@@ -274,6 +274,19 @@ function profileH(pts,holes,x1,x2,m){
   const sh=shape(pts);for(const hp of holes)sh.holes.push(new THREE.Path(hp.map(p=>new THREE.Vector2(p[0],p[1]))));
   const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:x2-x1,bevelEnabled:false}),m);
   me.rotation.y=-Math.PI/2;me.position.x=x2;return add(me);
+}
+function gableWing(cx,cy,ang,u1,u2,wd,zw,pt,ov0,ov1,low){
+  const saved=root,g=new THREE.Group();root=g;
+  const t=Math.tan(pt*Math.PI/180),T=0.3/Math.cos(pt*Math.PI/180),hw=wd/2,zr=zw+hw*t,ov=0.4,zo=zw-ov*t;
+  if(low)box(u1,-hw,u2,hw,0,zw,M.partB);
+  else{
+    profile([[-hw,0],[hw,0],[hw,zw],[0,zr],[-hw,zw]],u1,u2,M.partB);
+    profile([[0,zr],[hw+ov,zo],[hw+ov,zo+T],[0,zr+T]],u1-ov0,u2+ov1,M.roofOld);
+    profile([[-hw-ov,zo],[0,zr],[0,zr+T],[-hw-ov,zo+T]],u1-ov0,u2+ov1,M.roofOld);
+    box(u1-ov0,-0.12,u2+ov1,0.12,zr+T-0.04,zr+T+0.07,M.ridgeOld);
+  }
+  box(u1,-hw-0.05,u2,hw+0.05,-0.3,0,M.plinth);
+  root=saved;g.position.set(cx,0,cy);g.rotation.y=ang;root.add(g);return g;
 }
 function cyl(x,y,z1,z2,r,m,sz){
   const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,z2-z1,28),m);
@@ -448,8 +461,8 @@ function build(){
     box(6.97,-0.05,7.09,2.56,0.02,0.032,M.air);box(6.85,-0.06,7.21,0,0.12,0.32,M.air);
   }
   /* pergola a posezeni */
-  /* pergola 12,7 × 3 m, na zapade prodlouzena nad chodnik */
-  for(const x of [-1.125,3.033,7.267,11.425])box(x-0.075,-3.0,x+0.075,-2.85,0,2.6,M.wood);
+  /* pergola 12,7 × 3 m, na zapade previs 1,2 m nad chodnik bez sloupu (aby nezavazel dverim auta) */
+  for(const x of [0.075,HW/3,2*HW/3,HW-0.075])box(x-0.075,-3.0,x+0.075,-2.85,0,2.6,M.wood);   /* krajni sloup v lici zdi, nad chodnikem jen previs */
   box(-1.2,-3.0,HW,-2.85,2.4,2.62,M.wood);box(-1.2,-0.1,HW,0,2.4,2.62,M.wood);
   for(let x=-1.05;x<HW;x+=0.6)box(x-0.03,-3.1,x+0.03,0,2.62,2.76,M.wood);
   box(7.8,-2.2,9.6,-1.3,0.71,0.75,M.table);box(7.95,-2.0,8.05,-1.5,0,0.71,M.table);box(9.35,-2.0,9.45,-1.5,0,0.71,M.table);
@@ -492,6 +505,11 @@ function build(){
       box(x1,yc-0.12,x2+ov,yc+0.12,bRoof(yc)+R.T-0.04,bRoof(yc)+R.T+0.07,M.ridge);
       for(const cx of [17.2,22.6,27.6])box(cx-0.25,yc+0.35,cx+0.25,yc+0.85,bRoof(yc+0.85),bRoof(yc)+R.T+0.6,M.brick);
     }
+    /* zbytek budovy c. 49 podle katastru: krídlo do dvora, uzsi krídlo a zadni hala (strechy podle leteckeho snimku) */
+    gableWing(16.25,2.8,Math.PI/2,0,25.3,9.5,3.0,S.pitch,0,0.4,gf);
+    const us=[12.99,-22.88],ud=[-1.24,-10.94],ul=Math.hypot(ud[0],ud[1]);
+    gableWing(us[0],us[1],Math.atan2(-ud[1]/ul,ud[0]/ul),0,ul+4.0,7.85,3.0,S.pitch,0,0,gf);
+    gableWing(7.285,-38.27,Math.atan2(0.118,0.993),0,25.72,10.0,3.5,35,0.4,0.4,gf);
     /* okna do ulice (hnede ramy jako na fotkach) */
     for(const cx of [13.6,16.6,19.6,22.6,25.6,28.6]){
       box(cx-0.5,y2,cx+0.5,y2+0.04,0.9,2.2,M.wframe);box(cx-0.43,y2+0.04,cx+0.43,y2+0.046,0.97,2.13,M.rglass);box(cx-0.025,y2+0.046,cx+0.025,y2+0.05,0.97,2.13,M.wframe);
@@ -584,6 +602,8 @@ mkLabel('Chodník','',[-0.6,1.0,0.2],'site',()=>true);
 mkLabel('Příjezd 3 m','',[-2.7,6.0,0.2],'site',()=>S.site);
 mkLabel('Parkování 3 × 5 m','',[-2.7,-2.5,1.75],'site',()=>true);
 mkLabel('Část b – stávající','nová střecha, bez vikýře',[21.0,HD+0.3,3.4],'site',()=>S.partb);
+mkLabel('Křídlo do dvora','stávající',[16.25,-12.0,3.4],'site',()=>S.partb);
+mkLabel('Zadní hala','stávající',[20.0,-40.3,3.9],'site',()=>S.partb);
 mkLabel('Sloup VN','',[-4.2,HD+0.25,10.5],'site',()=>S.site);
 mkLabel('Sever','',[-7.6,-6.1,0.2],'site',()=>S.site);
 const v3=new THREE.Vector3(),orc=new THREE.Raycaster(),odir=new THREE.Vector3();let ofr=0;
@@ -629,7 +649,7 @@ function goView(n,jump){
 }
 function setSun(){
   const hr=S.sun,az=(hr-12)*15*Math.PI/180,el=Math.max(8,62-Math.abs(hr-12)*6.5)*Math.PI/180;
-  sun.position.set(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(40);sun.target.position.set(0,0,0);
+  const SC=new THREE.Vector3(15-CX,0,-17-CY);sun.position.set(-Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(80).add(SC);sun.target.position.copy(SC);
   sun.intensity=0.45+0.5*Math.sin(el);
 }
 function applyTheme(){
