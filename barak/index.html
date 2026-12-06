@@ -289,11 +289,11 @@ const M={
  duct:std('#d35400',0.5),air:std('#148f77',0.6),vent:std('#fdf1e7',0.6),blind:std('#7a8087',0.5),blindBox:std('#41474d',0.6),sdk:std('#f3efe8',0.9,{transparent:true,opacity:0.5,depthWrite:false}),
  grass:std('#cfdcb6',1),pave:std('#dcd7cd',1),asph:std('#8c9095',1),gravel:std('#cdc5b4',1),mark:std('#f4f4f0',1),
  wood:std('#a8805a',0.8),table:std('#b88f66',0.7),pole:std('#7b6a5a',0.9),partB:std('#c9c6c0',0.95),
- carA:std('#9aa6ae',0.5),carB:std('#c8baa3',0.5),rail:std('#4d5761',0.5),
+ carA:std('#9aa6ae',0.5),carB:std('#c8baa3',0.5),carBody:std('#1f3d6b',0.35,{metalness:0.25}),carGlass:std('#1e2429',0.15,{metalness:0.3}),carLamp:std('#cdd6dc',0.2),carTail:std('#a3141c',0.35),rim:std('#6a737c',0.4,{metalness:0.4}),rail:std('#4d5761',0.5),
  sel:std('#e8a23a',0.8,{transparent:true,opacity:0.5,depthWrite:false}),
  l12:std('#d08b10',0.8),rglass:std('#4f6b80',0.15,{metalness:0.35}),roofOld:std('#7c8083',0.9),ridgeOld:std('#5d6164',0.8),wframe:std('#6b4228',0.6),l23:std('#2f8f5b',0.8),ink:std('#1d2329',0.8),mirror:std('#dce8ee',0.15)
 };
-['roofT','wall','cab','cabDark','appl','tc','sofa','bedF','krb','stairs','stairs2','door','brick','partB','wood','table','work','carA','carB','ceram','roof','vent'].forEach(k=>{M[k].userData.edge=true;});
+['roofT','wall','cab','cabDark','appl','tc','sofa','bedF','krb','stairs','stairs2','door','brick','partB','wood','table','work','carA','carB','carBody','ceram','roof','vent'].forEach(k=>{M[k].userData.edge=true;});
 const EDGE=new THREE.LineBasicMaterial({color:0x5c6166,transparent:true,opacity:0.32});
 
 let root=null,floors=[],dyn=[],occ=[];
@@ -320,6 +320,11 @@ function prism(pts,z1,z2,m){
 function profile(pts,x1,x2,m){
   const me=new THREE.Mesh(new THREE.ExtrudeGeometry(shape(pts),{depth:x2-x1,bevelEnabled:false}),m);
   me.rotation.y=-Math.PI/2;me.position.x=x2;return add(me);
+}
+/* jako profile, ale se zaoblenymi hranami (r) – auto */
+function profileR(pts,x1,x2,m,r){
+  const me=new THREE.Mesh(new THREE.ExtrudeGeometry(shape(pts),{depth:x2-x1-2*r,bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelOffset:-r,bevelSegments:4,curveSegments:4}),m);
+  me.rotation.y=-Math.PI/2;me.position.x=x2-r;return add(me);
 }
 function profileH(pts,holes,x1,x2,m){
   const sh=shape(pts);for(const hp of holes)sh.holes.push(new THREE.Path(hp.map(p=>new THREE.Vector2(p[0],p[1]))));
@@ -494,8 +499,21 @@ function stairs(){
   for(const s of [[0,1],[1,2],[2,3,4],[4,5],[5,6],[6,7,8],[8,9],[9,10]]){prism([A].concat(s.map(i=>P[i])),0,(k+1)*r,mat());k++;}
   for(let i=5;i>=0;i--){box(cx2,ys[i],sx2,ys[i+1],0,(k+1)*r,mat());k++;}
 }
-function car(x,y,m){
-  box(x+0.1,y+0.35,x+1.7,y+4.05,0,0.3,M.black);box(x,y,x+1.8,y+4.4,0.3,0.85,m);box(x+0.13,y+1.3,x+1.67,y+3.4,0.85,1.38,m);
+/* auto: sedan ve tvaru Tesly Model 3 (4,72 × 1,85 × 1,44 m, rozvor 2,875 m), predkem na sever */
+function tesla(xc,yF){
+  const Wd=1.85,x1=xc-Wd/2,x2=xc+Wd/2,wR=0.335,aR=0.375,zb=0.2,a0=Math.asin((zb-wR)/aR),U=(u,z)=>[yF+u,z];
+  const arch=uc=>{const q=[];for(let i=0;i<=16;i++){const t=a0+(Math.PI-2*a0)*i/16;q.push(U(uc+aR*Math.cos(t),wR+aR*Math.sin(t)));}return q;};
+  const body=[[0.02,0.26],[0,0.42],[0.04,0.55],[0.18,0.65],[0.5,0.73],[1.0,0.8],[1.45,0.88],[2.0,0.96],[3.0,1.0],[3.7,1.02],[4.18,1.04],[4.55,1.04],[4.68,1.03],[4.72,0.95],[4.72,0.62],[4.67,0.42],[4.6,0.28],[4.5,zb]].map(p=>U(p[0],p[1]))
+    .concat(arch(3.735)).concat(arch(0.86)).concat([U(0.18,zb)]);
+  profileR(body,x1,x2,M.carBody,0.05);
+  /* sklenena strecha a okna (Model 3 ma celou strechu ze skla) */
+  profileR([[1.36,0.84],[2.05,1.36],[2.35,1.43],[2.75,1.44],[3.2,1.39],[3.7,1.22],[4.25,1.02],[4.3,0.8],[1.5,0.8]].map(p=>U(p[0],p[1])),x1+0.09,x2-0.09,M.carGlass,0.07);
+  /* svetla, zrcatka */
+  for(const s of [[x1+0.1,x1+0.55],[x2-0.55,x2-0.1]]){box(s[0],yF+0.07,s[1],yF+0.26,0.585,0.64,M.carLamp);box(s[0],yF+4.66,s[1],yF+4.735,0.84,0.95,M.carTail);}
+  box(x1-0.13,yF+1.5,x1,yF+1.64,0.94,1.05,M.carGlass);box(x2,yF+1.5,x2+0.13,yF+1.64,0.94,1.05,M.carGlass);
+  /* kola 18" (pneu + aero disky) */
+  for(const uy of [0.86,3.735])for(const xs of [xc-0.79,xc+0.79])for(const w of [[wR,0.235,M.black],[0.24,0.242,M.rim]]){
+    const me=new THREE.Mesh(new THREE.CylinderGeometry(w[0],w[0],w[1],28),w[2]);me.rotation.z=Math.PI/2;me.position.set(xs,wR,yF+uy);add(me);}
 }
 
 function build(){
@@ -546,7 +564,7 @@ function build(){
   /* prijezd 3 m a parkovani 3 × 5 m vedle pergoly */
   box(-4.2,-5.0,-1.2,HD+1.0,-0.05,0.0,M.gravel);
   for(const b of [[-4.2,-5.0,-4.12,0],[-1.28,-5.0,-1.2,0],[-4.2,-5.0,-1.2,-4.92],[-4.2,-0.08,-1.2,0]])box(b[0],b[1],b[2],b[3],0,0.006,M.mark);
-  car(-3.6,-4.7,M.carA);
+  tesla(-2.7,-4.86);
   box(-1.28,0,-1.12,HD,2.38,2.5,M.wood);box(-1.3,0,0,HD,2.5,2.54,M.canopy);
   /* stríška drzi jen na zdi: tahla kotvena do fasady, bez sloupu */
   for(const y of [0.35,2.0,3.9,5.0,6.4,7.5])pipe([[0,y,gf?2.6:3.3],[-1.22,y,2.52]],0.018,M.rail);
