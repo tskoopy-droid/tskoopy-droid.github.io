@@ -92,6 +92,7 @@ body.d2 #d2{display:block}
 #d2 figcaption a{font:500 13px Inter,sans-serif;color:var(--acc-ink)}
 #d2 figure img{display:block;width:100%;height:auto;background:#fff;border-radius:4px}
 #d2 figure img.w76{width:75.7%}
+header nav+nav{margin-left:0}
 @media(max-width:820px){#d2 figure img.w76{width:100%}header nav{margin-left:0}}
 @media(max-width:820px){.lb{font-size:11px;padding:2px 5px}.lb span{display:none}#hint{font-size:12px;padding:6px 8px}body{overflow:auto;height:auto;display:block}main{display:block}#view{height:64svh;min-height:360px}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
@@ -99,8 +100,9 @@ body.d2 #d2{display:block}
 <body>
 <header>
   <h1>Část a – 3D model a výkresy</h1>
-  <p>Přízemí podle půdorysu verze 69, podkroví podle verze 7, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
-  <nav aria-label="Zobrazení"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
+  <p>Varianta A: ložnice na severu, obývák s kuchyní přes celou hloubku domu. Přízemí podle půdorysu verze 69, podkroví podle verze 7, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <nav aria-label="Varianta" class="var"><a href="vizualizace_3d.html" data-var aria-current="page">Varianta A</a><a href="vizualizace_3d_varianta_B.html" data-var aria-current="false">Varianta B</a></nav>
+  <nav aria-label="Zobrazení" class="view"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
 </header>
 <main>
   <div id="view">
@@ -197,7 +199,9 @@ body.d2 #d2{display:block}
 /* prepinani 3D / 2D, funguje i bez three.js */
 (function(){
   const set=()=>{const d=location.hash==='#2d';document.body.classList.toggle('d2',d);
-    document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#2d')===d?'page':'false'));};
+    document.querySelectorAll('header nav.view a').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#2d')===d?'page':'false'));};
+  /* prepinac variant: zachova zalozku 3D / 2D */
+  document.querySelectorAll('a[data-var]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;}));
   addEventListener('hashchange',set);set();
 })();
 </script>
