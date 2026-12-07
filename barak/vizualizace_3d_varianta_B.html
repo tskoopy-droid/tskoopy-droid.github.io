@@ -100,7 +100,7 @@ header nav+nav{margin-left:0}
 <body>
 <header>
   <h1>Část a – 3D model a výkresy – VARIANTA B</h1>
-  <p>Varianta B: kuchyň a obývák na severu, ložnice na jihu. Přízemí podle půdorysu v70-B, podkroví podle B v3, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
+  <p>Varianta B: kuchyň a obývák na severu, ložnice na jihu. Přízemí podle půdorysu v71-B, podkroví podle B v3, kolem zbytek budovy č. 49 podle katastru. Střechy a výšky jsou orientační.</p>
   <nav aria-label="Varianta" class="var"><a href="vizualizace_3d.html" data-var aria-current="false">Varianta A</a><a href="vizualizace_3d_varianta_B.html" data-var aria-current="page">Varianta B</a></nav>
   <nav aria-label="Zobrazení" class="view"><a href="#3d" aria-current="page">3D model</a><a href="#2d">2D výkresy</a></nav>
 </header>
@@ -183,7 +183,7 @@ header nav+nav{margin-left:0}
     </div>
     <h2>Půdorysy</h2>
     <figure><figcaption>Přízemí – varianta B<a href="2d/prizemi_varianta_B.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
-      <img src="2d/prizemi_varianta_B.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, varianta B: spíž, kuchyň s jídelnou a obývák na severu, francouzské okno naproti dveřím z chodby, krb ve střední zdi s přikládáním z chodby a dřevem ve výklenku pod schody, ložnice na jihovýchodě, samostatné WC, schodiště posunuté o 1 m na východ."></figure>
+      <img src="2d/prizemi_varianta_B.png" width="2339" height="1829" loading="lazy" alt="Půdorys přízemí, varianta B: spíž, kuchyň s jídelnou a obývák na severu, lednice vedle dveří do spíže, jídelní stůl s lavicí u severní zdi a za ním francouzské okno, krb ve střední zdi s přikládáním z chodby a dřevem ve výklenku pod schody, ložnice na jihovýchodě, samostatné WC, schodiště posunuté o 1 m na východ."></figure>
     <figure><figcaption>Podkroví – varianta B, verze 3<a href="2d/podkrovi_varianta_B.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/podkrovi_varianta_B.png" width="2339" height="1450" loading="lazy" alt="Půdorys podkroví, varianta B: dva dětské pokoje a ložnice 2 na sever, koupelna, WC, chodba a sklad na jih, komín rovně nad krbem u příčky chodby."></figure>
     <h2>Kóty – varianta B</h2>
@@ -195,7 +195,7 @@ header nav+nav{margin-left:0}
     <figure><figcaption>Pohled jižní – z ulice<a href="2d/pohled_B_jih.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/pohled_B_jih.png" width="3253" height="1741" loading="lazy" alt="Jižní fasáda varianty B se třemi střešními okny a komínem uprostřed střechy."></figure>
     <figure><figcaption>Pohled severní – ze zahrady<a href="2d/pohled_B_sever.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
-      <img src="2d/pohled_B_sever.png" width="3253" height="1741" loading="lazy" alt="Severní fasáda varianty B: francouzské okno naproti dveřím do kuchyně, okno obýváku, tři okna podkroví, pergola."></figure>
+      <img src="2d/pohled_B_sever.png" width="3253" height="1741" loading="lazy" alt="Severní fasáda varianty B: francouzské okno za jídelním stolem, okno obýváku, tři okna podkroví, pergola."></figure>
     <figure><figcaption>Pohled západní – od příjezdu<a href="2d/pohled_B_zapad.png" target="_blank" rel="noopener">otevřít v plné velikosti</a></figcaption>
       <img src="2d/pohled_B_zapad.png" width="2485" height="1741" loading="lazy" alt="Západní štít varianty B se vstupem, oknem spíže a koupelny a dvěma okny ve štítu."></figure>
   </div>
@@ -230,10 +230,10 @@ const XA=3.95,XB=7.8,YN=3.8,YS=5.0,XW=2.6,XE=9.0,ZA=AF+2.6;
 const ROOMS=[
  {id:'spiz',lvl:0,name:'Spíž',area:'≈ 3,5 m²',floor:'tile',lab:[1.5,1.3],
   poly:[[W,W],[2.425,W],[2.425,2.225],[W,2.225]],
-  desc:'Police do L, malé okno na západ, dveře z kuchyně.'},
- {id:'kuchyn',lvl:0,name:'Kuchyň + jídelna',area:'≈ 13 m²',floor:'oak',lab:[3.6,1.6],
+  desc:'Police do U, malé okno na západ, dveře z kuchyně u severní zdi.'},
+ {id:'kuchyn',lvl:0,name:'Kuchyň + jídelna',area:'≈ 13 m²',floor:'oak',lab:[3.9,2.5],
   poly:[[2.575,W],[6.5,W],[6.5,3.725],[2.575,3.725]],
-  desc:'Linka do L: rameno s lednicí u západní stěny (místo dřívějších dveří), dřez a varná deska u jižní stěny. Jídelní stůl s lavicí u severní zdi. Dveře z chodby, přímo naproti nim francouzské okno do pergoly.'},
+  desc:'Linka do L: u západní stěny lednice hned vedle dveří do spíže a pracovní deska, dřez a varná deska u jižní stěny. Jídelní stůl s lavicí u severní zdi, před lednicí 1 m volna. Za stolem francouzské okno do pergoly, od dveří z chodby se k němu jde šikmo.'},
  {id:'obyvak',lvl:0,name:'Obývák',area:'≈ 15 m²',floor:'oak',lab:[9.2,2.9],
   poly:[[6.5,W],[EX,W],[EX,3.725],[6.5,3.725]],
   desc:'Okno do pergoly s parapetem, TV na východní zdi, pohovka naproti. Krb ve střední zdi mezi kuchyní a obývákem.'},
@@ -422,7 +422,7 @@ function blind(ax,face,dir,a,b,s,t){
 const DOOR=(a,b)=>({a:a,b:b,s:0,t:2.0});
 const IW=[
  ['x',2.3-h,2.3+h,W,2.5+h],
- ['y',2.5-h,2.5+h,W,5.0+h,[DOOR(1.3,2.1),DOOR(3.95,4.85)]],
+ ['y',2.5-h,2.5+h,W,5.0+h,[DOOR(0.5,1.2),DOOR(3.95,4.85)]],
  ['x',3.8-h,3.8+h,2.5-h,EX,[DOOR(5.0,5.8)]],
  ['x',5.0-h,5.0+h,W,4.0+h,[DOOR(3.0,3.925)]],
  ['y',4.0-h,4.0+h,5.0-h,IN],
@@ -434,7 +434,7 @@ const IW=[
  ['y',5.925,6.075,5.0,6.43]
 ];
 /* kridla dveri v otevrene poloze: [x, y, smer x, smer y, sirka, vyska] */
-const LEAVES=[[W,2.42,1,0,1.0,2.1],[2.425,2.1,-1,0,0.8,2.0],[2.575,3.95,1,0,0.9,2.0],[3.925,5.075,0,1,0.9,2.0],[4.1,5.075,0,1,0.75,2.0],[5.0,3.725,0,-1,0.8,2.0],[7.075,5.075,0,1,0.825,2.0]];
+const LEAVES=[[W,2.42,1,0,1.0,2.1],[2.425,0.5,-1,0,0.7,2.0],[2.575,3.95,1,0,0.9,2.0],[3.925,5.075,0,1,0.9,2.0],[4.1,5.075,0,1,0.75,2.0],[5.0,3.725,0,-1,0.8,2.0],[7.075,5.075,0,1,0.825,2.0]];
 
 function roofCalc(){
   const p=S.pitch*Math.PI/180,t=Math.tan(p),T=0.3/Math.cos(p);
@@ -459,18 +459,18 @@ function furniture(zI){
   box(0.45,3.5,1.05,4.925,0,2.2,M.cab);
   box(1.15,4.525,2.425,4.925,0,0.4,M.cab);box(1.15,4.525,2.425,4.925,0.4,0.45,M.wood);
   for(const vx of [1.35,1.75,2.15])box(vx-0.02,4.88,vx+0.02,4.925,1.68,1.72,M.cabDark);
-  /* spiz: police do L */
-  for(const z of [0.02,0.45,0.9,1.35,1.8]){box(W,W,2.425,0.85,z,z+0.025,M.cab);box(W,0.85,0.85,2.225,z,z+0.025,M.cab);}
+  /* spiz: police do U (v71: dvere u severni zdi) */
+  for(const z of [0.02,0.45,0.9,1.35,1.8]){box(W,W,1.65,0.85,z,z+0.025,M.cab);box(W,0.85,0.85,2.225,z,z+0.025,M.cab);box(0.85,1.825,2.425,2.225,z,z+0.025,M.cab);}
   /* kuchyn: linka do L */
-  box(2.575,2.8,3.175,3.725,0,0.86,M.cab);box(2.575,2.8,3.195,3.745,0.86,0.9,M.work);
-  box(2.575,2.2,3.175,2.8,0,1.85,M.appl);
+  box(2.575,1.8,3.175,3.725,0,0.86,M.cab);box(2.575,1.8,3.195,3.745,0.86,0.9,M.work);
+  box(2.575,1.2,3.175,1.8,0,1.85,M.appl);   /* lednice vedle dveri do spize (v71) */
   box(3.175,3.125,4.9,3.725,0,0.86,M.cab);box(3.175,3.105,4.92,3.725,0.86,0.9,M.work);
   box(3.4,3.2,4.0,3.65,0.9,0.905,M.steel);box(4.2,3.17,4.8,3.69,0.9,0.906,M.black);
   box(4.25,3.3,4.75,3.725,1.6,1.72,M.steel);box(3.175,3.4,4.1,3.725,1.45,2.15,M.cab);
-  /* jidelni stul u severni zdi (v70: bez okna), lavice u zdi, z druhe strany dve zidle */
-  box(3.2,W,4.8,0.9,0,0.4,M.cab);box(3.2,W,4.8,0.9,0.4,0.45,M.wood);box(3.2,W,4.8,0.5,0.45,0.9,M.wood);
-  box(3.3,0.95,4.7,1.75,0.72,0.76,M.table);for(const p of [[3.35,1.0],[4.6,1.0],[3.35,1.65],[4.6,1.65]])box(p[0],p[1],p[0]+0.05,p[1]+0.05,0,0.72,M.table);
-  for(const cx of [3.65,4.35])chair(cx,1.8,2.2,'s');
+  /* jidelni stul u severni zdi (v71: posunuty na vychod, pred lednici 1 m), lavice u zdi, z druhe strany dve zidle */
+  box(4.2,W,5.6,0.9,0,0.4,M.cab);box(4.2,W,5.6,0.9,0.4,0.45,M.wood);box(4.2,W,5.6,0.5,0.45,0.9,M.wood);
+  box(4.2,0.95,5.6,1.75,0.72,0.76,M.table);for(const p of [[4.25,1.0],[5.5,1.0],[4.25,1.65],[5.5,1.65]])box(p[0],p[1],p[0]+0.05,p[1]+0.05,0,0.72,M.table);
+  for(const cx of [4.55,5.25])chair(cx,1.8,2.2,'s');
   /* krb ve stredni zdi, celem na sever, prikladani z chodby */
   box(6.07,3.2,6.93,3.725,0,1.15,M.krb);box(6.2,3.185,6.8,3.2,0.3,0.85,M.fire);box(6.05,3.18,6.95,3.725,1.15,1.2,M.krb);
   box(6.2,3.875,6.8,3.89,0.3,0.8,M.black);
@@ -558,11 +558,11 @@ function build(){
   box(-1.2,-3,HW,0,-0.05,0.005,M.pave);
   for(const r of ROOMS)if(r.lvl===0){const m=prism(r.poly,0,0.02,r.floor==='tile'?M.tile:M.oak);m.userData.room=r.id;if(gf)floors.push(m);}
   /* obvodove zdi */
-  wall('x',0,W,0,HW,0,zE,[{a:5.0,b:6.6,s:0,t:2.2,win:1},{a:8.66,b:10.26,s:0.9,t:2.1,win:1}],caps);
+  wall('x',0,W,0,HW,0,zE,[{a:5.75,b:7.35,s:0,t:2.2,win:1},{a:8.66,b:10.26,s:0.9,t:2.1,win:1}],caps);
   wall('x',IN,HD,0,HW,0,zE,[{a:2.45,b:3.45,s:1.2,t:2.1,win:1},{a:8.55,b:9.55,s:1.2,t:2.1,win:1}],caps);
   wall('y',0,W,W,IN,0,zE,[{a:0.75,b:1.65,s:1.2,t:2.1,win:1},{a:2.395,b:3.395,s:0,t:2.1},{a:5.85,b:6.45,s:1.5,t:2.1,win:1}],caps);
   wall('y',EX,HW,W,IN,0,zE,[],caps);
-  if(!low)for(const o of [['x',0,1,5.0,6.6,0,2.2],['x',0,1,8.66,10.26,0.9,2.1],['x',HD,-1,2.45,3.45,1.2,2.1],['x',HD,-1,8.55,9.55,1.2,2.1],['y',0,1,0.75,1.65,1.2,2.1],['y',0,1,5.85,6.45,1.5,2.1]])blind(...o);
+  if(!low)for(const o of [['x',0,1,5.75,7.35,0,2.2],['x',0,1,8.66,10.26,0.9,2.1],['x',HD,-1,2.45,3.45,1.2,2.1],['x',HD,-1,8.55,9.55,1.2,2.1],['y',0,1,0.75,1.65,1.2,2.1],['y',0,1,5.85,6.45,1.5,2.1]])blind(...o);
   for(const w of IW)wall(w[0],w[1],w[2],w[3],w[4],0,zI,w[5],caps);
   furniture(zI);stairs();
   /* kour z krbu: v prizemi roura, nad stropem komin pres podkrovi a strechu */
@@ -575,7 +575,7 @@ function build(){
     const zD=2.475;
     pipe([[6.85,3.55,1.2],[6.85,3.55,zD],[6.85,4.4,zD],[7.6,4.4,zD],[7.6,5.2,zD]],0.075,M.duct);pipe([[6.85,4.4,zD],[3.5,4.4,zD],[3.5,5.25,zD]],0.075,M.duct);
     for(const v of [[7.6,5.2],[3.5,5.25]])box(v[0]-0.11,v[1]-0.11,v[0]+0.11,v[1]+0.11,2.335,2.35,M.vent);
-    box(6.79,-0.05,6.91,3.2,0.02,0.032,M.air);box(6.67,-0.06,7.03,0,0.12,0.32,M.air);
+    box(7.54,-0.05,7.66,3.51,0.02,0.032,M.air);box(6.93,3.39,7.66,3.51,0.02,0.032,M.air);box(7.42,-0.06,7.78,0,0.12,0.32,M.air);   /* v71: sani vedle fr. okna */
   }
   /* pergola a posezeni */
   /* pergola 12,7 × 3 m, na zapade previs 1,2 m nad chodnik bez sloupu (aby nezavazel dverim auta) */
