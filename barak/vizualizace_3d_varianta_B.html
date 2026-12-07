@@ -201,7 +201,7 @@ header nav+nav{margin-left:0}
   const set=()=>{const d=location.hash==='#2d';document.body.classList.toggle('d2',d);
     document.querySelectorAll('header nav.view a').forEach(a=>a.setAttribute('aria-current',(a.getAttribute('href')==='#2d')===d?'page':'false'));};
   /* prepinac variant: zachova zalozku 3D / 2D */
-  document.querySelectorAll('a[data-var]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;}));
+  document.querySelectorAll('a[data-var]').forEach(a=>a.addEventListener('click',()=>{let q='';try{if(window.__varState)q='?st='+encodeURIComponent(window.__varState());}catch(e){}a.href=a.getAttribute('href').split(/[?#]/)[0]+q+location.hash;}));
   addEventListener('hashchange',set);set();
 })();
 </script>
@@ -217,6 +217,9 @@ const KEY='castA3d-B-v1';
 let S={mode:'gf',roof:true,labels:true,duct:true,site:true,partb:true,low:false,pitch:40,hn:2.6,hs:1.0,sun:15,bl:40,sel:null,view:'3d'};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')S=Object.assign(S,o);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+/* nastaveni prenesene z druhe varianty (prepinac A / B), aby slo porovnavat */
+const SHARE=['mode','roof','labels','duct','site','partb','low','pitch','hn','hs','sun','bl','view'];let camIn=null;
+try{const q=new URLSearchParams(location.search).get('st');if(q){const o=JSON.parse(q);if(o&&typeof o==='object'){for(const k of SHARE)if(k in o)S[k]=o[k];S.sel=null;if(Array.isArray(o.c)&&o.c.length===6&&o.c.every(Number.isFinite))camIn=o.c;save();}history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
 
 const XA=3.95,XB=7.8,YN=3.8,YS=5.0,XW=2.6,XE=9.0,ZA=AF+2.6;
 const ROOMS=[
@@ -822,6 +825,8 @@ if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.
 
 if(!VIEWS[S.view])S.view='3d';
 applyTheme();setSun();build();syncUI();goView(S.view,true);
+if(camIn){cam.position.set(camIn[0],camIn[1],camIn[2]);ctl.target.set(camIn[3],camIn[4],camIn[5]);ctl.update();}
+window.__varState=()=>{const o={};for(const k of SHARE)o[k]=S[k];const p=cam.position,t=ctl.target;o.c=[p.x,p.y,p.z,t.x,t.y,t.z].map(v=>+v.toFixed(3));return JSON.stringify(o);};
 loading.remove();
 function loop(t){
   requestAnimationFrame(loop);
